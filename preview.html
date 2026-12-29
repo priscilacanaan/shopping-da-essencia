@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#1F4E9A" />
+<title>Shopping da Essência — Perfumaria, essências e matéria-prima</title>
+<meta name="description" content="Shopping da Essência: essências, perfumaria, cosméticos, limpeza e químicos para piscina. Lojas em Belém, Imperatriz e São Luís. Oficinas em grupos pequenos." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--blue:#1B4A94;--blue2:#163A74;--green:#00A878;--ink:#16202E;--mut:#5C6878;--bg:#F7F8FA;--card:#FFFFFF;--line:#E3E7EE;--wood:#C9A36B;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+em{font-style:normal;color:var(--blue)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(2.8rem,6.6vw,5.6rem)}
+h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+h3{font-size:1.3rem;margin-bottom:.4rem}
+section{padding:6.5rem 6vw;position:relative}
+.kicker{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.kicker::before{content:"";width:22px;height:2px;background:var(--green)}
+.sub{color:var(--mut);max-width:620px;margin-top:1rem;font-size:1.05rem}
+.head{margin-bottom:3rem;max-width:780px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--blue);color:#fff;font-weight:600;font-size:.95rem;padding:.95rem 1.6rem;border-radius:999px;transition:transform .3s var(--ease),background .3s,box-shadow .4s;box-shadow:0 12px 24px -14px rgba(31,78,154,.9)}
+.btn:hover{transform:translateY(-2px);background:var(--blue2)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:.7rem 1.2rem;font-size:.88rem;box-shadow:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));transform-origin:left;transform:scaleX(var(--sp,0))}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 6vw;transition:background .4s,box-shadow .4s;color:#fff}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.logo{display:flex;align-items:center;gap:.6rem;font-size:1.05rem}
+.mark{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem}
+.logo b{font-weight:800}
+.links{display:flex;gap:1.8rem;font-weight:600;font-size:.92rem}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--green);transform:scaleX(0);transition:transform .4s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:9rem 6vw 6rem;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,32,64,.92) 15%,rgba(22,58,116,.55) 70%,rgba(22,58,116,.35))}
+.hero-txt{position:relative;max-width:760px}
+.hero .kicker{color:#9FD8BC}
+.hero .kicker::before{background:#9FD8BC}
+.hero h1{font-weight:800}
+.swap{display:inline-block;position:relative;color:#9FD8BC;min-width:5.5ch}
+.swap .w{position:absolute;left:0;top:0;opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);white-space:nowrap}
+.swap .w.is-on{opacity:1;transform:none;position:relative}
+.lead{font-size:1.15rem;color:#DCE6F5;max-width:600px;margin:1.6rem 0 2.4rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.hero .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.hero .btn-line:hover{background:#fff;color:var(--ink)}
+/* gotas flutuando (essências) */
+.drops{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.drops i{position:absolute;bottom:-40px;width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff,#9FD8BC 40%,rgba(46,158,107,.2));opacity:0;animation:rise linear infinite}
+.drops i:nth-child(1){left:58%;animation-duration:9s}
+.drops i:nth-child(2){left:66%;animation-duration:12s;animation-delay:-3s;width:10px;height:13px}
+.drops i:nth-child(3){left:74%;animation-duration:10s;animation-delay:-6s}
+.drops i:nth-child(4){left:82%;animation-duration:14s;animation-delay:-2s;width:18px;height:22px}
+.drops i:nth-child(5){left:90%;animation-duration:11s;animation-delay:-8s}
+.drops i:nth-child(6){left:50%;animation-duration:13s;animation-delay:-5s;width:9px;height:12px}
+.drops i:nth-child(7){left:95%;animation-duration:15s;animation-delay:-9s}
+.drops i:nth-child(8){left:62%;animation-duration:16s;animation-delay:-11s;width:8px;height:11px}
+@keyframes rise{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:.85}100%{transform:translateY(-110vh) translateX(18px) scale(1.1);opacity:0}}
+
+/* band */
+.band{background:var(--blue);color:#fff;padding:1rem 0;overflow:hidden}
+.track{display:flex;width:max-content;animation:tk 40s linear infinite;font-weight:700;font-size:1.1rem;letter-spacing:.04em}
+.grp{display:flex;align-items:center;gap:1.6rem;flex:none;padding-right:1.6rem}
+.grp span{white-space:nowrap}
+.grp i{font-style:normal;color:#9FD8BC;font-size:.7rem}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* produtos */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2rem;position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.cat::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.cat:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 26px 40px -30px rgba(31,78,154,.6)}
+.cat:hover::before{transform:scaleX(1)}
+.cat .n{font-size:.8rem;font-weight:700;color:var(--green);letter-spacing:.1em}
+.cat h3{margin-top:.6rem}
+.cat p{color:var(--mut);font-size:.96rem}
+
+/* galeria */
+.galeria{padding-top:0}
+.g-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem}
+@media(max-width:800px){.g-grid{grid-template-columns:1fr}}
+.g{margin:0;position:relative;border-radius:18px;overflow:hidden;min-height:340px}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.g:hover img{transform:scale(1.05)}
+.g figcaption{position:absolute;left:1rem;bottom:1rem;background:#fff;color:var(--ink);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:999px}
+
+/* oficinas */
+.oficinas{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ofi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:900px){.ofi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ofi-grid{grid-template-columns:1fr}}
+.ofi{background:var(--bg);border-radius:18px;padding:2rem;border-left:4px solid var(--green);transition:transform .5s var(--ease),background .4s}
+.ofi:hover{transform:translateY(-5px);background:#EEF4FB}
+.ofi p{color:var(--mut);font-size:.96rem}
+.ofi-cta{margin-top:2.6rem}
+
+/* lojas */
+.loja-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+@media(max-width:960px){.loja-grid{grid-template-columns:1fr}}
+.loja{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2rem;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.loja:hover{transform:translateY(-6px);box-shadow:0 26px 40px -30px rgba(22,58,116,.5)}
+.city{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#E6F5EE;color:#1E7A50;padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem}
+.info{list-style:none;display:grid;gap:.9rem;margin:1rem 0 1.4rem;font-size:.95rem}
+.info small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.info a:hover{color:var(--blue)}
+.map{margin-top:auto;font-weight:700;color:var(--blue)}
+.map:hover{text-decoration:underline}
+.fachada{margin:3rem 0 0;border-radius:18px;overflow:hidden}
+.fachada img{width:100%;height:auto;max-height:620px;object-fit:cover;object-position:center 88%;display:block;transition:transform 1.2s var(--ease)}
+.fachada:hover img{transform:scale(1.03)}
+
+/* contato */
+.contato{background:var(--blue);color:#fff}
+.contato-box{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;max-width:1100px;margin:auto}
+@media(max-width:860px){.contato-box{grid-template-columns:1fr}}
+.contato .kicker{color:#9FD8BC}
+.contato .kicker::before{background:#9FD8BC}
+.contato em{color:#9FD8BC}
+.contato .sub{color:#DCE6F5}
+.contato-actions{display:grid;gap:1rem}
+.contato .btn{background:#fff;color:var(--blue);box-shadow:none;justify-content:center}
+.contato .btn:hover{background:#E6F5EE}
+.contato .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);justify-content:center}
+.contato .btn-line:hover{background:#fff;color:var(--blue)}
+
+.footer{background:var(--ink);color:#A9B4C4;padding:2.2rem 6vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.9rem}
+.footer a:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.g.wide{grid-column:1/-1;min-height:300px}
+.g.wide img{object-position:center 60%}
+
+.logo img{height:68px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.foot-logo{height:64px;width:auto;margin-bottom:.8rem;display:block}
+.nav.solid .logo img{filter:none}
+
+.loja .info a{color:var(--blue);font-weight:600}
+
+/* rodapé */
+.footer{display:grid;gap:1.6rem;padding:2.6rem 6vw 2rem}
+.foot-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.4rem}
+.f-logo img{height:64px;width:auto;display:block;filter:brightness(1.1)}
+.foot-links{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.92rem}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.08);font-size:.88rem}
+.made b{color:#fff;font-weight:700}
+.made b i{font-style:normal;color:var(--green)}
+.made a:hover b{color:var(--green)}
+/* botão WhatsApp flutuante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.8);transition:transform .3s var(--ease)}
+.wa-float svg{width:32px;height:32px}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:wa 2.4s ease-out infinite}
+@keyframes wa{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+/* banner de cookies */
+.cookies{position:fixed;left:22px;bottom:22px;z-index:85;max-width:360px;background:#fff;color:var(--ink);border-radius:16px;padding:1.2rem 1.3rem;box-shadow:0 20px 40px -18px rgba(0,0,0,.35);font-size:.9rem;display:grid;gap:.9rem;animation:up .6s var(--ease)}
+.cookies[hidden]{display:none}
+.cookies p a{color:var(--blue);font-weight:700;text-decoration:underline}
+.ck-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.ck-btns button{border:0;border-radius:999px;padding:.6rem 1.1rem;font:600 .85rem var(--body,"Manrope",sans-serif);cursor:pointer}
+.ck-no{background:#EEF2F7;color:var(--ink)}
+.ck-yes{background:var(--blue);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:560px){.cookies{left:12px;right:12px;bottom:12px;max-width:none}.wa-float{right:14px;bottom:86px}}
+
+/* menu suspenso do catálogo */
+.dd{position:relative}
+.dd-t{display:inline-flex;align-items:center;gap:.3rem}
+.caret{font-size:.7rem;opacity:.8}
+.dd-menu{position:absolute;top:calc(100% + 16px);left:-14px;min-width:330px;background:#fff;color:var(--ink);border-radius:16px;padding:.6rem;box-shadow:0 24px 50px -20px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;transform:none;pointer-events:auto}
+.dd-menu a{display:block;padding:.75rem .9rem;border-radius:10px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.dd-menu a:hover{background:#E6F5EE;color:var(--blue)}
+
+/* menu do catálogo: permanece aberto 1s após o cursor sair */
+.dd::after{content:"";position:absolute;left:-14px;right:-14px;top:100%;height:20px}
+.dd-menu{transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s linear 1s;visibility:hidden}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{visibility:visible;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s linear 0s}
+
+/* seção catálogo (cards estilo catálogo) */
+.catalogo{background:var(--card);border-top:1px solid var(--line);padding-bottom:4rem}
+.cat-list{display:grid;gap:1rem;max-width:880px}
+.cat-item{display:flex;align-items:center;gap:1.2rem;background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:18px;padding:1rem 1.4rem 1rem 1rem;box-shadow:0 10px 24px -20px rgba(22,58,116,.5);transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.cat-item:hover{transform:translateX(6px);box-shadow:0 18px 30px -18px rgba(22,58,116,.5);border-color:var(--blue)}
+.ci-ic{flex:none;width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#F7A531,#E07A12);display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 18px -10px rgba(224,122,18,.9)}
+.ci-tx{display:grid;gap:.15rem;flex:1;min-width:0}
+.ci-tx b{font-size:1.08rem;font-weight:800;color:#16352A;line-height:1.25}
+.ci-tx small{color:#4C7A63;font-weight:600;font-size:.9rem}
+.ci-go{flex:none;width:44px;height:44px;border-radius:50%;background:#E6F5EE;color:#1E7A50;display:grid;place-items:center;font-weight:800;transition:background .3s,color .3s,transform .3s var(--ease)}
+.cat-item:hover .ci-go{background:var(--green);color:#fff;transform:translateX(3px)}
+/* marca priscila.canaan no rodapé */
+.pc-logo{height:26px;width:auto;display:inline-block;vertical-align:middle;filter:none}
+
+.cat{display:flex;flex-direction:column;gap:.5rem}
+.cat h3{font-size:1.1rem;line-height:1.25}
+.cat p{flex:1}
+.cat .ver{font-weight:700;font-size:.88rem;color:var(--blue);margin-top:.4rem}
+.cat:hover .ver{text-decoration:underline}
+
+/* barra do topo com o app especial */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:70;height:36px;display:flex;align-items:center;justify-content:center;gap:.7rem;background:var(--blue);color:#fff;font-size:.86rem;font-weight:600;letter-spacing:.01em;transition:background .3s}
+.topbar:hover{background:var(--blue2)}
+.topbar b{background:#fff;color:var(--blue);padding:.2rem .7rem;border-radius:999px;font-weight:800;font-size:.8rem}
+.tb-dot{width:8px;height:8px;border-radius:50%;background:#9FD8BC;box-shadow:0 0 0 0 rgba(159,216,188,.8);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(159,216,188,.7)}70%{box-shadow:0 0 0 8px rgba(159,216,188,0)}100%{box-shadow:0 0 0 0 rgba(159,216,188,0)}}
+.nav{top:36px}
+.progress{top:36px}
+.hero{padding-top:10rem}
+@media(max-width:560px){.topbar{font-size:.78rem}.topbar b{display:none}}
+
+/* botão de orçamento no menu: azul, verde no hover */
+.btn-orc{background:var(--blue);transition:background .3s,transform .3s var(--ease),box-shadow .4s}
+.btn-orc:hover{background:var(--green);box-shadow:0 14px 24px -12px rgba(0,168,120,.9)}
+
+.app{background:#fff;border-top:1px solid var(--line)}
+.app-grid{display:grid;grid-template-columns:.9fr 1.4fr;gap:3rem;align-items:center;max-width:1200px;margin:auto}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}}
+.app-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 26px 50px -30px rgba(22,58,116,.4)}
+.app-frame iframe{width:100%;height:100%;border:0;display:block}
+
+.app-frame img{width:100%;height:auto;display:block;transition:transform .8s var(--ease)}
+.app-frame:hover img{transform:scale(1.02)}
+
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<a class="topbar" href="https://claude.ai/artifact/JbWjj2aogRKr7sEqx5cbCg" target="_blank" rel="noopener"><span class="tb-dot" aria-hidden="true"></span>App especial do Shopping da Essência <b>Abrir →</b></a>
+
+<header class="nav" id="nav">
+  <a href="#topo" class="logo"><img src="fotos/logo-essencia.png" alt="Shopping da Essência" /></a>
+  <nav class="links"><a href="#produtos">Produtos</a><a href="#oficinas">Oficinas</a><a href="#app">App</a><a href="#lojas">Lojas</a><a href="#contato">Contato</a></nav>
+  <a href="https://wa.me/5599984244882?text=Oi%2C%20por%20favor%20gostaria%20de%20or%C3%A7amento%20dos%20produtos%3A" class="btn btn-sm btn-orc" target="_blank" rel="noopener">Pedir orçamento</a>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-bg"><img src="fotos/prateleira-essencias.jpg" alt="Prateleiras com essências e frascos" /></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-txt">
+    <p class="kicker reveal">Essências · Perfumaria · Matéria-prima</p>
+    <h1 class="reveal">Crie seu <span class="swap"><span class="w is-on">perfume</span><span class="w">cosmético</span><span class="w">sabonete</span><span class="w">aroma</span></span>.<br/>Do jeito que você imaginou.</h1>
+    <p class="lead reveal">Base, essência e química para fazer shampoo, condicionador, hidratante, sabão, amaciante, velas e perfumes, com orientação em oficinas de turmas pequenas.</p>
+    <div class="cta reveal"><a href="#produtos" class="btn">Ver produtos →</a><a href="#oficinas" class="btn btn-line">Participar da oficina</a></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track"></div></div>
+
+<section id="produtos" class="produtos">
+  <div class="head reveal">
+    <p class="kicker">Produtos</p>
+    <h2>Tudo para <em>criar</em> e limpar.</h2>
+  </div>
+  <div class="cat-grid">
+    <a class="cat reveal" href="https://drive.google.com/file/d/1urnEmYJ4-znzzkGOg5YyvVhP5424Ib2X/view" target="_blank" rel="noopener"><span class="n">01</span><h3>Ingredientes Saneantes</h3><p>Ingredientes para a fabricação de produtos de limpeza.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1mZ0tSr7dYPZ4sWlYcdQGRyF-DWi-dhvn/view" target="_blank" rel="noopener"><span class="n">02</span><h3>Essências Hidrossolúveis e Desinfetantes</h3><p>Essências solúveis em água, para limpeza e desinfecção.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1SOQtj6fHTdVMFRSS-VMFimhlI4ZeGNnL/view" target="_blank" rel="noopener"><span class="n">03</span><h3>Óleo Vegetal e Óleo Essencial</h3><p>Óleos vegetais e óleos essenciais para cosméticos e aromas.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1SXDcl47CUGNE3evloWYndIOZ9VEiNEwB/view" target="_blank" rel="noopener"><span class="n">04</span><h3>Produtos Químicos</h3><p>Químicos em geral e insumos fracionados.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1GT8m3_5dVLYz59eqkCPHo1bsHdBgU8eE/view" target="_blank" rel="noopener"><span class="n">05</span><h3>Ingredientes Cosméticos</h3><p>Bases e ingredientes para fazer cosméticos.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1zPD1198N16TC_AzHk5LrPhhExxAukb4_/view" target="_blank" rel="noopener"><span class="n">06</span><h3>Essências Perfumaria Fina Symrise</h3><p>Essências de perfumaria fina da linha Symrise.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1w7t6Nko7yZtEkCvWNuux5xC1oZdmB_Qw/view" target="_blank" rel="noopener"><span class="n">07</span><h3>Frascos</h3><p>Frascos e vidros para envase de perfumes e produtos.</p><span class="ver">Ver catálogo →</span></a>
+    <a class="cat reveal" href="https://drive.google.com/file/d/1nRV-OTZ3taC7cLaYl7q1e0FXLQPBJjoU/view" target="_blank" rel="noopener"><span class="n">08</span><h3>Essências</h3><p>Essências para perfumaria, velas e aromas.</p><span class="ver">Ver catálogo →</span></a>
+  </div>
+</section>
+
+<section class="galeria">
+  <div class="g-grid">
+    <figure class="g big reveal"><img src="fotos/balcao.jpg" alt="Balcão da loja com vitrines e prateleiras" loading="lazy" /><figcaption>Loja Belém</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/materias-primas.jpg" alt="Prateleira com matérias-primas em embalagens" loading="lazy" /><figcaption>Matérias-primas</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/sao-luis-arco.jpg" alt="Corredor da loja de São Luís com estantes de essências" loading="lazy" /><figcaption>São Luís · Centro</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/citronela.jpg" alt="Óleo essencial de citronela 100% puro" loading="lazy" /><figcaption>Óleo essencial de citronela</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/sao-cristovao-entrada.jpg" alt="Entrada da loja de São Cristóvão" loading="lazy" /><figcaption>São Luís · São Cristóvão</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/sao-luis-balcao.jpg" alt="Balcão da loja de São Luís" loading="lazy" /><figcaption>São Luís · Atendimento</figcaption></figure>
+    <figure class="g reveal"><img src="fotos/fachada-azul.jpg" alt="Fachada azul do Shopping da Essência" loading="lazy" /><figcaption>Fachada · Shopping da Essência</figcaption></figure>
+  </div>
+</section>
+
+<section id="oficinas" class="oficinas">
+  <div class="head reveal">
+    <p class="kicker">Oficinas</p>
+    <h2>Aprenda fazendo, <em>em turmas pequenas.</em></h2>
+    <p class="sub">Aulas práticas com poucos alunos, para você sair sabendo trabalhar com cada produto.</p>
+  </div>
+  <div class="ofi-grid">
+    <article class="ofi reveal"><h3>Shampoo e condicionador</h3><p>Da base à finalização, com ajuste de textura e perfume.</p></article>
+    <article class="ofi reveal"><h3>Cremes e hidratantes</h3><p>Emulsões simples para uso pessoal ou pequena produção.</p></article>
+    <article class="ofi reveal"><h3>Perfumaria com essências</h3><p>Composição de aromas e fixação para perfumes.</p></article>
+    <article class="ofi reveal"><h3>Velas aromáticas</h3><p>Bases, pavio, essência e acabamento.</p></article>
+    <article class="ofi reveal"><h3>Sabão e amaciante</h3><p>Preparo com segurança e dosagem correta.</p></article>
+    <article class="ofi reveal"><h3>Químicos para piscina</h3><p>Uso seguro, dosagem e manutenção.</p></article>
+  </div>
+  <div class="ofi-cta reveal"><a href="#contato" class="btn">Reservar vaga no WhatsApp →</a></div>
+</section>
+
+<section id="app" class="app">
+  <div class="app-grid">
+    <div class="reveal">
+      <p class="kicker">App especial</p>
+      <h2>Calculadora <em>de custos.</em></h2>
+      <p class="sub">Use a calculadora para estimar quanto de cada produto precisa para a sua receita.</p>
+      <a class="btn" href="https://claude.ai/artifact/JbWjj2aogRKr7sEqx5cbCg" target="_blank" rel="noopener">Abrir o app →</a>
+    </div>
+    <div class="app-frame reveal"><a href="https://claude.ai/artifact/JbWjj2aogRKr7sEqx5cbCg" target="_blank" rel="noopener"><img src="fotos/app-calculadora.jpg" alt="Receitas Essência · calculadora de custos" loading="lazy" /></a></div>
+  </div>
+</section>
+
+<section id="lojas" class="lojas">
+  <div class="head reveal">
+    <p class="kicker">Lojas</p>
+    <h2>Três cidades, <em>uma essência.</em></h2>
+  </div>
+  <div class="loja-grid">
+    <article class="loja reveal">
+      <span class="city">Imperatriz · MA</span>
+      <h3>Shopping da Essência</h3>
+      <ul class="info">
+        <li><small>Endereço</small>Av. Dorgival Pinheiro de Sousa, 1303B · Centro, Imperatriz – MA, 65913-469</li><li><small>Horário</small>Seg a sex, 8h às 18h · Sáb, 8h às 12h</li><li><small>Telefone</small><a href="tel:+5599984244882">(99) 98424-4882</a></li><li><small>WhatsApp</small><a href="https://wa.me/5599984244882?text=Ol%C3%A1!%20Quero%20saber%20mais." target="_blank" rel="noopener">(99) 98424-4882</a></li><li><small>Avaliação</small>★ 4,8 · 25 avaliações</li>
+      </ul>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Av.+Dorgival+Pinheiro+de+Sousa,+1303B,+Imperatriz+MA" target="_blank" rel="noopener">Abrir no mapa →</a>
+    </article>
+    <article class="loja reveal">
+      <span class="city">Belém · PA</span>
+      <h3>Shopping da Essência</h3>
+      <ul class="info">
+        <li><small>Endereço</small>Av. Gov. José Malcher, 3007 · São Brás, Belém – PA, 66090-100</li><li><small>Horário</small>Seg a sex, 8h às 17h · Sáb, 8h às 12h · Dom, fechado</li><li><small>Telefone</small><a href="tel:+559193181808">(91) 9318-1808</a></li><li><small>WhatsApp</small><a href="https://wa.me/559193181808?text=Ol%C3%A1!" target="_blank" rel="noopener">(91) 9318-1808</a></li><li><small>Principais produtos</small>Químicos em geral e insumos fracionados · Bases para cosméticos e saneantes · Óleos vegetais e essenciais · Essências oleosas e aromatizantes · Embalagens e frascos</li>
+      </ul>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Jos%C3%A9+Malcher,+3007,+Bel%C3%A9m+PA" target="_blank" rel="noopener">Abrir no mapa →</a>
+    </article>
+    <article class="loja reveal">
+      <span class="city">São Luís · MA</span>
+      <h3>Unidade Centro</h3>
+      <ul class="info">
+        <li><small>Endereço</small>R. Oswaldo Cruz · Centro, São Luís – MA, 65020-250</li><li><small>Horário</small>Seg a sex, 8h às 17h · Sáb, 8h às 12h · Dom, fechado</li><li><small>Telefone</small><a href="tel:+559841414081">(98) 4141-4081</a></li><li><small>WhatsApp</small>[número de WhatsApp a confirmar]</li><li><small>Avaliação</small>★ 4,2 · 31 avaliações</li>
+      </ul>
+      <a class="map" href="https://www.google.com/maps/place/Shopping+da+Ess%C3%AAncia+-+Rua+Grande/@-2.5306816,-44.3026448,17z/data=!3m1!4b1!4m6!3m5!1s0x7f68fd0149af113:0x21d28e58dcd42f2a!8m2!3d-2.5306816!4d-44.3000645!16s%2Fg%2F11lm15tz15" target="_blank" rel="noopener">Abrir no mapa →</a>
+    </article>
+    <article class="loja reveal">
+      <span class="city">São Luís · MA</span>
+      <h3>Unidade São Cristóvão</h3>
+      <ul class="info">
+        <li><small>Endereço</small>Rua 31 de Dezembro, 23 · São Cristóvão, São Luís – MA, 65055-660</li><li><small>Horário</small>Seg a sex, 8h às 17h · Sáb, 8h às 12h · Dom, fechado</li><li><small>Telefone</small><a href="tel:+5598991261301">(98) 99126-1301</a></li><li><small>WhatsApp</small><a href="https://wa.me/5598991261301?text=Ol%C3%A1!" target="_blank" rel="noopener">(98) 99126-1301</a></li>
+      </ul>
+      <a class="map" href="https://www.google.com/maps/place/Shopping+da+Ess%C3%AAncia/@-2.5712313,-44.2352615,17z/data=!3m1!4b1!4m6!3m5!1s0x7f69b57504841df:0xb8a8b895aac5f285!8m2!3d-2.5712313!4d-44.2326812!16s%2Fg%2F11my42q_jt" target="_blank" rel="noopener">Abrir no mapa →</a>
+    </article>
+  </div>
+  <figure class="fachada reveal"><img src="fotos/sao-cristovao-entrada.jpg" alt="Porta de entrada do Shopping da Essência" loading="lazy" /></figure>
+</section>
+
+<section id="contato" class="contato">
+  <div class="contato-box reveal">
+    <div>
+      <p class="kicker">Contato</p>
+      <h2>Quer criar <em>algo seu?</em></h2>
+      <p class="sub">Chame no WhatsApp para tirar dúvidas sobre produtos, indicar essências ou reservar uma oficina.</p>
+    </div>
+    <div class="contato-actions">
+      <a class="btn" href="https://wa.me/5599984244882?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20produtos%20e%20oficinas." target="_blank" rel="noopener">WhatsApp Imperatriz →</a>
+      <a class="btn btn-line" href="https://shoppingdaessencia.com.br" target="_blank" rel="noopener">shoppingdaessencia.com.br</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-main">
+    <a href="#topo" class="logo f-logo"><img src="fotos/logo-essencia.png" alt="Shopping da Essência" /></a>
+    <nav class="foot-links">
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="https://www.instagram.com/shoppingdaessencia/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#topo">Topo ↑</a>
+    </nav>
+  </div>
+  <div class="foot-row">
+    <span>© 2026 Shopping da Essência</span>
+    <span class="made">Site feito com ❤️ por <a href="https://raw.githack.com/priscilacanaan/priscilacanaan/2cc9d0d/portfolio-priscila/preview.html" target="_blank" rel="noopener"><img class="pc-logo" src="fotos/priscila-canaan.png" alt="priscila.canaan" /></a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5599984244882?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20produtos%20e%20oficinas." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.8 6.5L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.1 10.4 10.1 5.3 16 5.3S26.9 10.4 26.9 16 21.9 26.7 16 26.7zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1 3.4 1.4 3.4.9 4 .9.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+<div class="cookies" id="cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para o site funcionar e entender como você navega. <a href="privacidade.html#cookies">Saiba mais</a>.</p>
+  <div class="ck-btns"><button class="ck-no" type="button">Só essenciais</button><button class="ck-yes" type="button">Aceitar</button></div>
+</div>
+<script>
+const nav = document.getElementById('nav'), bar = document.querySelector('.progress');
+addEventListener('scroll', () => { nav.classList.toggle('solid', scrollY > 40); bar.style.setProperty('--sp', scrollY / (document.documentElement.scrollHeight - innerHeight)); }, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+/* palavras que trocam no hero: perfume, cosmético, sabonete, aroma */
+const words = document.querySelectorAll('.swap .w');
+let wi = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    words[wi].classList.remove('is-on');
+    wi = (wi + 1) % words.length;
+    words[wi].classList.add('is-on');
+  }, 2200);
+}
+
+/* faixa azul: repete as palavras até cobrir a tela inteira, sem espaço vazio */
+const WORDS = ['Ingredientes Saneantes','Essências Hidrossolúveis e Desinfetantes','Óleo Vegetal e Óleo Essencial','Produtos Químicos','Ingredientes Cosméticos'];
+function buildBand() {
+  const track = document.querySelector('.band .track');
+  if (!track) return;
+  const makeGroup = () => {
+    const g = document.createElement('div'); g.className = 'grp';
+    WORDS.forEach(w => { const s = document.createElement('span'); s.textContent = w; g.append(s, Object.assign(document.createElement('i'), { textContent: '●' })); });
+    return g;
+  };
+  track.innerHTML = '';
+  let g = makeGroup(); track.append(g);
+  while (g.offsetWidth < innerWidth) { const c = makeGroup(); g.append(...c.childNodes); }
+  const copy = g.cloneNode(true); track.append(copy);
+}
+buildBand();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildBand, 200); });
+
+/* banner de cookies (escolha salva em localStorage) */
+(function(){
+  const box = document.getElementById('cookies'); if (!box) return;
+  let v = null; try { v = localStorage.getItem('se-cookies'); } catch (e) {}
+  if (!v) box.hidden = false;
+  const save = val => { try { localStorage.setItem('se-cookies', val); } catch (e) {} box.hidden = true; };
+  box.querySelector('.ck-yes').addEventListener('click', () => save('todos'));
+  box.querySelector('.ck-no').addEventListener('click', () => save('essenciais'));
+})();
+
+</script>
+</body>
+</html>
